@@ -18,7 +18,7 @@ jobs:
       - name: Build APK with Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli
+          npm install @capacitor/core @capacitor/cli @capacitor/android
           mkdir -p www
           cp index.html www/ 2>/dev/null || echo '<h1>SirenHead</h1>' > www/index.html
           cp -r css www/ 2>/dev/null || true
