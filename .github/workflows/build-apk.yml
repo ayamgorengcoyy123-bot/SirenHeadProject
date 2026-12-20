@@ -1,8 +1,13 @@
 name: Build APK
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,24 +20,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Build APK with Capacitor
-        run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          mkdir -p www
-          cp index.html www/ 2>/dev/null || echo '<h1>SirenHead</h1>' > www/index.html
-          cp -r css www/ 2>/dev/null || true
-          cp -r js www/ 2>/dev/null || true
-          cp -r assets www/ 2>/dev/null || true
-          echo "module.exports = { appId: 'com.sirenhead.app', appName: 'SirenHead', webDir: 'www', server: { url: 'https://ayamgorengcoyy123-bot.github.io/SirenHeadProject/', cleartext: true } };" > capacitor.config.js
-          npx cap add android
-          npx cap sync android
-      - name: Build Debug APK
-        working-directory: android
-        run: |
-          chmod +x ./gradlew
+      - run: npm ci
+      - run: npx cap sync android
+      - run: |
+          cd android
+          chmod +x gradlew
           ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: SirenHead-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.3
+          name: SirenHead v1.3
+          files: android/app/build/outputs/apk/debug/app-debug.apk
