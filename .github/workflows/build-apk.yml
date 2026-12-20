@@ -24,7 +24,7 @@ jobs:
           cp -r css www/ 2>/dev/null || true
           cp -r js www/ 2>/dev/null || true
           cp -r assets www/ 2>/dev/null || true
-          printf "import type { CapacitorConfig } from '@capacitor/cli';\nconst config: CapacitorConfig = { appId: 'com.sirenhead.app', appName: 'SirenHead', webDir: 'www', server: { url: 'https://ayamgorengcoyy123-bot.github.io/SirenHeadProject/', cleartext: true } };\nexport default config;\n" > capacitor.config.ts
+          echo "module.exports = { appId: 'com.sirenhead.app', appName: 'SirenHead', webDir: 'www', server: { url: 'https://ayamgorengcoyy123-bot.github.io/SirenHeadProject/', cleartext: true } };" > capacitor.config.js
           npx cap add android
           npx cap sync android
       - name: Build Debug APK
